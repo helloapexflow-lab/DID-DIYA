@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DID — Diya Institute of Dance | Indore's Premier Dance Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-deep: #120929;
+      --purple-base: #1A0E3D;
+      --purple-mid: #271559;
+      --purple-card: rgba(42, 23, 94, 0.78);
+      --purple-glass: rgba(26, 14, 61, 0.86);
+      --gold: #F59E0B;
+      --gold-bright: #FDE68A;
+      --magenta: #EC4899;
+      --rose: #F43F5E;
+      --white: #FFFFFF;
+      --lilac: #DDD6FE;
+      --lilac-muted: #B8ACE6;
+      --border-gold: rgba(253, 230, 138, 0.28);
+      --border-purple: rgba(167, 139, 250, 0.25);
+      --shadow-glow: 0 24px 60px -15px rgba(8, 3, 24, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--purple-deep);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(124, 58, 237, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 45%, rgba(236, 72, 153, 0.16), transparent 45%),
+        radial-gradient(circle at 30% 82%, rgba(91, 33, 182, 0.25), transparent 50%);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: -0.015em;
+    }
+
+    /* Ambient Floating Purple & Gold Aura Orbs */
+    .aura-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: -1;
+      animation: driftAura 16s ease-in-out infinite alternate;
+    }
+    .aura-1 {
+      width: 380px;
+      height: 380px;
+      background: rgba(139, 92, 246, 0.26);
+      top: -80px;
+      right: -90px;
+    }
+    .aura-2 {
+      width: 340px;
+      height: 340px;
+      background: rgba(236, 72, 153, 0.18);
+      bottom: 8%;
+      left: -100px;
+      animation-delay: -6s;
+    }
+    @keyframes driftAura {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 45px) scale(1.14); }
+    }
+
+    /* Glass Royal Purple Sticky Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--purple-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.7rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: var(--white);
+      padding: 3px;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 1.16rem;
+      line-height: 1.05;
+      color: var(--white);
+      display: block;
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      font-weight: 600;
+      display: block;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--lilac);
+      font-size: 0.9rem;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.25s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-bright), var(--magenta));
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    @media (min-width: 860px) {
+      .nav-links { display: flex; }
+    }
+
+    /* Buttons: Selective Crisp White & Gold-Magenta Gradient */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--rose), var(--magenta), #9333EA);
+      background-size: 200% auto;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      box-shadow: 0 12px 28px -6px rgba(236, 72, 153, 0.55);
+      transition: transform 0.25s ease, background-position 0.4s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -6px rgba(236, 72, 153, 0.75);
+    }
+
+    .btn-white-accent {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--white);
+      color: var(--purple-deep);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1.5px solid var(--gold-bright);
+      cursor: pointer;
+      box-shadow: 0 10px 25px -6px rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s ease, background 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-white-accent:hover {
+      background: var(--gold-bright);
+      transform: translateY(-2px);
+    }
+
+    /* FULL-BLEED ROYAL PURPLE HERO WITH STUDIO PHOTO BEHIND TEXT */
+    .hero-banner {
+      position: relative;
+      min-height: 94vh;
+      padding: 6.75rem 1.25rem 3.75rem;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--purple-deep);
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.06);
+      animation: heroKenBurns 18s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes heroKenBurns {
+      0% { transform: scale(1.05) translate(0, 0); }
+      100% { transform: scale(1.15) translate(-1.5%, -1%); }
+    }
+
+    /* Deep Velvet Purple Cinematic Overlay */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(18, 9, 41, 0.76) 0%,
+        rgba(39, 21, 89, 0.68) 52%,
+        rgba(18, 9, 41, 0.96) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(42, 23, 94, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      animation: fadeDownIn 0.7s ease both;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--magenta);
+      animation: pulseGlow 1.6s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.8); }
+      70% { box-shadow: 0 0 0 9px rgba(236, 72, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+    }
+
+    /* ADVANCED HERO TEXT ANIMATIONS */
+    .hero-title {
+      font-size: clamp(2.65rem, 7.2vw, 4.85rem);
+      font-weight: 800;
+      line-height: 1.06;
+      margin-bottom: 1.1rem;
+      color: var(--white);
+      text-shadow: 0 8px 30px rgba(10, 4, 28, 0.55);
+    }
+
+    .line-clip {
+      display: block;
+      overflow: hidden;
+    }
+
+    .line-rise {
+      display: block;
+      transform: translateY(110%);
+      opacity: 0;
+      animation: riseText 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .d-1 { animation-delay: 0.1s; }
+    .d-2 { animation-delay: 0.25s; }
+    .d-3 { animation-delay: 0.4s; }
+    .d-4 { animation-delay: 0.55s; }
+
+    @keyframes riseText {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Kinetic Rotating Dance Style Word + Shimmer */
+    .rotating-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35em;
+    }
+
+    .shimmer-gold-rose {
+      background: linear-gradient(90deg, #FDE68A, #F59E0B, #F472B6, #FDE68A);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerFlow 4s linear infinite;
+      font-style: italic;
+    }
+
+    @keyframes shimmerFlow {
+      to { background-position: 240% center; }
+    }
+
+    .word-flip {
+      display: inline-block;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease, filter 0.45s ease;
+    }
+
+    .word-flip.out {
+      opacity: 0;
+      transform: translateY(-22px);
+      filter: blur(6px);
+    }
+
+    .word-flip.in {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .hero-desc {
+      font-size: 1.02rem;
+      color: var(--lilac);
+      max-width: 570px;
+      margin-bottom: 1.75rem;
+      font-weight: 400;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.35rem;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      max-width: 550px;
+      background: rgba(39, 21, 89, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 1.05rem 1.15rem;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .metric strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      line-height: 1.05;
+    }
+
+    .metric span {
+      font-size: 0.75rem;
+      color: var(--lilac);
+      font-weight: 500;
+    }
+
+    /* PERMANENT MOVING MARQUEE STRIPS (100% Purple & Gold Cohesive) */
+    .marquee-primary {
+      background: linear-gradient(90deg, #2E1065, #581C87, #9D174D, #2E1065);
+      color: var(--white);
+      padding: 0.9rem 0;
+      overflow: hidden;
+      border-top: 1.5px solid var(--gold);
+      border-bottom: 1.5px solid var(--gold);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 22s linear infinite;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding-right: 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .star-gold {
+      color: var(--gold-bright);
+      font-size: 1rem;
+    }
+
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-secondary {
+      background: var(--purple-base);
+      color: var(--lilac);
+      padding: 0.65rem 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-purple);
+    }
+
+    .marquee-track-rev {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 28s linear infinite;
+    }
+
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Section Containers & Scroll-Triggered Blur-Reveal Typography */
+    section {
+      padding: 4.5rem 1.25rem;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .sec-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem;
+    }
+
+    .kicker {
+      display: inline-block;
+      color: var(--gold-bright);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid var(--border-gold);
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(2.15rem, 5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--white);
+      margin-bottom: 0.7rem;
+    }
+
+    .sec-head p {
+      color: var(--lilac-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Scroll Reveal Text Animation (Blur-to-Crisp + Slide Up) */
+    .text-reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      filter: blur(6px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.85s ease;
+    }
+
+    .text-reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* CARD STACK SCROLL ANIMATION (Royal Amethyst Glass Cards) */
+    .stack-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 1.85rem;
+      position: relative;
+    }
+
+    .stack-card {
+      position: sticky;
+      top: calc(76px + var(--i) * 18px);
+      background: linear-gradient(135deg, #271559 0%, #1B0E42 100%);
+      border-radius: 26px;
+      border: 1.5px solid var(--border-gold);
+      box-shadow: var(--shadow-glow);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .stack-card:hover {
+      border-color: var(--gold-bright);
+    }
+
+    @media (min-width: 840px) {
+      .stack-card {
+        grid-template-columns: 0.95fr 1.05fr;
+        min-height: 365px;
+      }
+    }
+
+    .stack-img {
+      position: relative;
+      min-height: 245px;
+      overflow: hidden;
+      background: var(--purple-deep);
+    }
+
+    .stack-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 0.65s ease;
+    }
+
+    .stack-card:hover .stack-img img {
+      transform: scale(1.09);
+    }
+
+    /* Selective White Badge on Image */
+    .stack-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--white);
+      color: var(--purple-deep);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .stack-body {
+      padding: 1.8rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (min-width: 840px) {
+      .stack-body {
+        padding: 2.35rem 2.6rem;
+      }
+    }
+
+    .stack-body h3 {
+      font-size: 1.95rem;
+      color: var(--white);
+      margin-bottom: 0.55rem;
+      line-height: 1.15;
+    }
+
+    .stack-body p {
+      color: var(--lilac);
+      font-size: 0.94rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .slot-pill {
+      display: inline-block;
+      background: rgba(18, 9, 41, 0.65);
+      border: 1px dashed var(--gold-bright);
+      color: var(--gold-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.58rem 0.95rem;
+      border-radius: 12px;
+      margin-bottom: 1.3rem;
+    }
+
+    /* SMART BATCH FINDER (Rich Plum-Violet Gradient) */
+    .finder-section {
+      background: linear-gradient(180deg, rgba(46, 16, 101, 0.55) 0%, rgba(26, 14, 61, 0.85) 100%);
+      border-top: 1px solid var(--border-purple);
+      border-bottom: 1px solid var(--border-purple);
+    }
+
+    .finder-box {
+      background: var(--purple-card);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 28px;
+      padding: 2rem 1.35rem;
+      max-width: 880px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-glow);
+    }
+
+    @media (min-width: 768px) {
+      .finder-box { padding: 2.75rem; }
+    }
+
+    .finder-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 720px) {
+      .finder-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .finder-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      margin-bottom: 0.45rem;
+    }
+
+    .finder-select {
+      width: 100%;
+      padding: 0.88rem 1rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-gold);
+      background: var(--purple-deep);
+      color: var(--white);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .finder-result {
+      background: linear-gradient(135deg, #3B1D8C 0%, #241159 100%);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border: 1.5px solid var(--gold);
+      animation: popSmooth 0.4s ease;
+    }
+
+    @media (min-width: 720px) {
+      .finder-result {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @keyframes popSmooth {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* STUDIO SHOWCASE SLIDER */
+    .slider-card {
+      background: var(--purple-card);
+      backdrop-filter: blur(14px);
+      border-radius: 26px;
+      padding: 1.4rem;
+      border: 1.5px solid var(--border-gold);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .slide {
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 1.65rem;
+      align-items: center;
+      animation: slideFade 0.5s ease;
+    }
+
+    .slide.active { display: grid; }
+
+    @media (min-width: 820px) {
+      .slide { grid-template-columns: 1fr 1fr; padding: 0.85rem; }
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .slide img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid var(--border-gold);
+      transform: scale(1.02);
+    }
+
+    .slider-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-purple);
+    }
+
+    .dots { display: flex; gap: 0.45rem; }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(221, 214, 254, 0.35);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .dot.active {
+      width: 30px;
+      background: var(--gold-bright);
+    }
+
+    .nav-arrows { display: flex; gap: 0.6rem; }
+
+    .arr-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: var(--purple-deep);
+      color: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .arr-btn:hover {
+      background: var(--white);
+      color: var(--purple-deep);
+    }
+
+    /* FEE PLANS (Royal Purple Cards with Selective White Highlights) */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+    }
+
+    @media (min-width: 820px) {
+      .plans-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .plan-box {
+      background: var(--purple-card);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 2rem 1.55rem;
+      border: 1px solid var(--border-purple);
+      position: relative;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .plan-box:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+    }
+
+    .plan-box.highlight {
+      border: 2px solid var(--gold-bright);
+      background: linear-gradient(180deg, rgba(76, 29, 149, 0.9) 0%, rgba(30, 16, 71, 0.95) 100%);
+    }
+
+    /* Selective White Ribbon */
+    .ribbon {
+      position: absolute;
+      top: -13px;
+      right: 18px;
+      background: var(--white);
+      color: var(--purple-deep);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin: 0.45rem 0;
+    }
+
+    .amount small {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.84rem;
+      color: var(--lilac-muted);
+      font-weight: 500;
+    }
+
+    .plan-list {
+      list-style: none;
+      margin: 1.2rem 0 1.6rem;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--lilac);
+    }
+
+    .plan-list li::before {
+      content: "✦ ";
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    /* WHATSAPP TRIAL BOOKING (Deep Royal Purple Glass) */
+    .book-wrap {
+      background: linear-gradient(135deg, rgba(46, 16, 101, 0.88) 0%, rgba(26, 14, 61, 0.95) 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 28px;
+      padding: 2.1rem 1.4rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.85rem;
+      box-shadow: var(--shadow-glow);
+    }
+
+    @media (min-width: 840px) {
+      .book-wrap { grid-template-columns: 1fr 1fr; padding: 2.85rem; }
+    }
+
+    .form-col { display: grid; gap: 0.9rem; }
+
+    .form-col input, .form-col select {
+      width: 100%;
+      padding: 0.88rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: rgba(18, 9, 41, 0.85);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .form-col input::placeholder {
+      color: var(--lilac-muted);
+    }
+
+    .form-col input:focus, .form-col select:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      right: 18px;
+      z-index: 70;
+      background: linear-gradient(135deg, #16A34A, #15803D);
+      color: var(--white);
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.5);
+      animation: floatBob 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBob {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-5px); }
+    }
+
+    footer {
+      background: #0D061F;
+      color: var(--lilac-muted);
+      text-align: center;
+      padding: 2.35rem 1.25rem;
+      border-top: 1px solid var(--border-purple);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="aura-orb aura-1"></div>
+  <div class="aura-orb aura-2"></div>
+
+  <!-- Sticky Royal Purple Header -->
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="DID Logo" onerror="this.style.display='none'">
+        <div>
+          <span class="brand-title">DID • DIYA INSTITUTE</span>
+          <span class="brand-sub">Indore's Premier Dance Academy</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#batches">Batches</a>
+        <a href="#finder">Batch Finder</a>
+        <a href="#showcase">Studio</a>
+        <a href="#fees">Fees</a>
+      </nav>
+      <a href="#book" class="btn-white-accent">Book Free Trial</a>
+    </div>
+  </header>
+
+  <!-- FULL-BLEED ROYAL PURPLE HERO -->
+  <section class="hero-banner">
+    <img src="hero.jpg" alt="DID Dance Academy Indore Studio" class="hero-bg-img">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-pill">
+        <span class="pulse-dot"></span>
+        <span>4.8★ Rated • MIG Main Road, Indore</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="line-clip"><span class="line-rise d-1">Where Rhythm Meets</span></span>
+        <span class="line-clip">
+          <span class="line-rise d-2 rotating-wrap">
+            <span class="shimmer-gold-rose word-flip in" id="dynamicWord">Grace &amp; Confidence.</span>
+          </span>
+        </span>
+      </h1>
+
+      <div class="line-clip">
+        <p class="hero-desc line-rise d-3">
+          Step into Indore's premier performing arts studio. Professional training in Classical Kathak, High-Energy Bollywood, Hip-Hop &amp; Bespoke Wedding Sangeet Choreography for Kids, Youth &amp; Adults.
+        </p>
+      </div>
+
+      <div class="hero-cta-row line-rise d-4">
+        <a href="#book" class="btn-primary">Book Free Demo Class →</a>
+        <a href="#finder" class="btn-white-accent">Find My Perfect Batch</a>
+      </div>
+
+      <div class="hero-metrics line-rise d-4">
+        <div class="metric">
+          <strong class="counter" data-target="650">0</strong>
+          <span>Students Trained</span>
+        </div>
+        <div class="metric">
+          <strong class="counter" data-target="12">0</strong>
+          <span>Dance Styles</span>
+        </div>
+        <div class="metric">
+          <strong class="counter" data-target="150">0</strong>
+          <span>Wedding Events</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERMANENT MOVING MARQUEE 1 (Purple-Magenta-Gold) -->
+  <div class="marquee-primary">
+    <div class="marquee-track">
+      <div class="marquee-item"><span>Classical Kathak</span><span class="star-gold">✦</span></div>
+      <div class="marquee-item"><span>Bollywood &amp; Semi-Classical</span><span class="star-gold">✦</span></div>
+      <div class="marquee-item"><span>Wedding Sangeet Choreography</span><span class="star-gold">✦</span></div>
+      <div class="marquee-item"><span>Garba &amp; Folk Fusion</span><span class="star-gold">✦</span></div>
+      <div class="marquee-item"><span>Hip-Hop &amp; Contemporary</span><span class="star-gold">✦</span></div>
+      <div class="marquee-item"><span>Ladies Zumba &amp; Fitness</span><span class="star-gold">✦</span></div>
+      <!-- Seamless Loop -->
+      <div class="marquee-item"><span>Classical Kathak</span><span class="star-gold">✦</span></div>
+      <div class="marquee-item"><span>Bollywood &amp; Semi-Classical</span><span class="star-gold">✦</span></div>
+      <div class="marquee-item"><span>Wedding Sangeet Choreography</span><span class="star-gold">✦</span></div>
+      <div class="marquee-item"><span>Garba &amp; Folk Fusion</span><span class="star-gold">✦</span></div>
+      <div class="marquee-item"><span>Hip-Hop &amp; Contemporary</span><span class="star-gold">✦</span></div>
+      <div class="marquee-item"><span>Ladies Zumba &amp; Fitness</span><span class="star-gold">✦</span></div>
+    </div>
+  </div>
+
+  <!-- PERMANENT MOVING MARQUEE 2 (Deep Royal Purple Timings Ticker) -->
+  <div class="marquee-secondary">
+    <div class="marquee-track-rev">
+      <div class="marquee-item" style="color:var(--lilac);font-size:0.78rem;">
+        <span>⏰ Morning Batch: 7:30 AM – 10:30 AM</span><span style="color:var(--gold-bright);">•</span>
+        <span>⏰ Kids Batch: 4:30 PM – 6:30 PM</span><span style="color:var(--gold-bright);">•</span>
+        <span>⏰ Youth &amp; Adults: 6:30 PM – 9:30 PM</span><span style="color:var(--gold-bright);">•</span>
+        <span>✨ 1 Free Trial Session Before Admission</span><span style="color:var(--gold-bright);">•</span>
+      </div>
+      <div class="marquee-item" style="color:var(--lilac);font-size:0.78rem;">
+        <span>⏰ Morning Batch: 7:30 AM – 10:30 AM</span><span style="color:var(--gold-bright);">•</span>
+        <span>⏰ Kids Batch: 4:30 PM – 6:30 PM</span><span style="color:var(--gold-bright);">•</span>
+        <span>⏰ Youth &amp; Adults: 6:30 PM – 9:30 PM</span><span style="color:var(--gold-bright);">•</span>
+        <span>✨ 1 Free Trial Session Before Admission</span><span style="color:var(--gold-bright);">•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD STACK SCROLL ANIMATION SECTION -->
+  <section id="batches">
+    <div class="container">
+      <div class="sec-head text-reveal">
+        <span class="kicker">Signature Dance Programs</span>
+        <h2>Scroll Through Our Batches</h2>
+        <p>Every batch is crafted with step-by-step choreography, stage practice, and personal mentor attention.</p>
+      </div>
+
+      <div class="stack-wrapper">
+        <!-- Stacked Card 1 -->
+        <article class="stack-card" style="--i:0;">
+          <div class="stack-img">
+            <img src="kathak.jpg" alt="Classical Kathak Batch">
+            <span class="stack-tag">01 • Kids &amp; Adults</span>
+          </div>
+          <div class="stack-body">
+            <h3>Classical Kathak &amp; Semi-Classical</h3>
+            <p>Build strong classical foundations with authentic footwork (tatkaar), graceful mudras, expressions, and annual stage certifications.</p>
+            <div class="slot-pill">📅 Mon, Wed, Fri • 5:00 PM – 6:30 PM</div>
+            <div><a href="#book" class="btn-primary">Book Classical Trial</a></div>
+          </div>
+        </article>
+
+        <!-- Stacked Card 2 -->
+        <article class="stack-card" style="--i:1;">
+          <div class="stack-img">
+            <img src="bollywood.jpg" alt="Bollywood & Folk Fusion">
+            <span class="stack-tag">02 • Most Popular</span>
+          </div>
+          <div class="stack-body">
+            <h3>Bollywood, Hip-Hop &amp; Folk Fusion</h3>
+            <p>High-energy routines mixing trending Bollywood hits, vibrant Garba-Folk steps, and freestyle confidence for stage &amp; reels.</p>
+            <div class="slot-pill">📅 Tue, Thu, Sat • 6:30 PM – 8:00 PM</div>
+            <div><a href="#book" class="btn-white-accent">Book Bollywood Trial</a></div>
+          </div>
+        </article>
+
+        <!-- Stacked Card 3 -->
+        <article class="stack-card" style="--i:2;">
+          <div class="stack-img">
+            <img src="wedding.jpg" alt="Wedding Sangeet Choreography">
+            <span class="stack-tag">03 • Custom Packages</span>
+          </div>
+          <div class="stack-body">
+            <h3>Wedding Sangeet Choreography</h3>
+            <p>Memorable couple performances, bridal entries, and full family dances with custom song mashups and studio or home rehearsals.</p>
+            <div class="slot-pill">📅 Flexible Slots • Studio &amp; Home Visits</div>
+            <div><a href="#book" class="btn-primary">Get Sangeet Package</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE BATCH FINDER -->
+  <section id="finder" class="finder-section">
+    <div class="container">
+      <div class="sec-head text-reveal">
+        <span class="kicker">Smart Batch Recommender</span>
+        <h2>Find Your Ideal Dance Batch</h2>
+        <p>Select your age group and goal—get an instant batch recommendation with direct WhatsApp booking.</p>
+      </div>
+
+      <div class="finder-box text-reveal">
+        <div class="finder-grid">
+          <div>
+            <label class="finder-label" for="ageGroup">1. Who is joining?</label>
+            <select id="ageGroup" class="finder-select" onchange="updateRecommendation()">
+              <option value="kids">Kids (Ages 4 – 12)</option>
+              <option value="youth" selected>Youth &amp; College Students (Ages 13 – 25)</option>
+              <option value="adults">Adults &amp; Ladies (Ages 25+)</option>
+              <option value="couple">Wedding Couple / Family</option>
+            </select>
+          </div>
+          <div>
+            <label class="finder-label" for="danceGoal">2. What is your main goal?</label>
+            <select id="danceGoal" class="finder-select" onchange="updateRecommendation()">
+              <option value="stage" selected>Learn Dance &amp; Perform on Stage</option>
+              <option value="fitness">Weight Loss, Fitness &amp; Stress Relief</option>
+              <option value="classical">Classical Kathak &amp; Grace</option>
+              <option value="wedding">Wedding Sangeet Performance</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="finder-result" id="finderResult">
+          <div>
+            <span class="kicker" style="margin-bottom:0.35rem;">Recommended For You</span>
+            <h3 id="recTitle" style="font-size:1.55rem;color:var(--white);">Bollywood, Hip-Hop &amp; Contemporary Pro Batch</h3>
+            <p id="recDesc" style="font-size:0.88rem;color:var(--lilac);">Tue, Thu, Sat • 6:30 PM – 8:00 PM • Includes monthly reel shoot &amp; 1 free trial class.</p>
+          </div>
+          <a id="recWaBtn" href="https://wa.me/919827098273?text=Hi%20DID%20Academy!%20I%20want%20to%20book%20a%20free%20trial%20for%20Bollywood%20%26%20Hip-Hop%20Batch." target="_blank" class="btn-white-accent">
+            Book This Trial →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDIO SHOWCASE SLIDER -->
+  <section id="showcase">
+    <div class="container">
+      <div class="sec-head text-reveal">
+        <span class="kicker">Inside Our Studio</span>
+        <h2>Experience Diya Institute of Dance</h2>
+        <p>Mirrored halls, wooden flooring, and supportive mentors at MIG Main Road, Indore.</p>
+      </div>
+
+      <div class="slider-card text-reveal">
+        <div class="slide active">
+          <img src="hero.jpg" alt="Mirrored Dance Floor">
+          <div>
+            <span class="kicker">01 / Premium Infrastructure</span>
+            <h3 style="font-size:2rem;color:var(--white);margin-bottom:0.65rem;">Mirrored Hall &amp; Acoustic Audio</h3>
+            <p style="color:var(--lilac);margin-bottom:1.25rem;">Full-wall mirrors and injury-safe wooden flooring help students master posture, expressions, and synchronization effortlessly.</p>
+            <a href="#book" class="btn-primary">Visit Studio Today</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="kathak.jpg" alt="Stage Performances">
+          <div>
+            <span class="kicker">02 / Annual Stage Shows</span>
+            <h3 style="font-size:2rem;color:var(--white);margin-bottom:0.65rem;">Concerts &amp; Studio Video Shoots</h3>
+            <p style="color:var(--lilac);margin-bottom:1.25rem;">Regular stage showcases and professionally filmed choreography videos build real confidence in kids and youth.</p>
+            <a href="#book" class="btn-primary">Join Performance Batch</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="wedding.jpg" alt="Sangeet Rehearsals">
+          <div>
+            <span class="kicker">03 / Wedding Choreography</span>
+            <h3 style="font-size:2rem;color:var(--white);margin-bottom:0.65rem;">Zero-Stress Sangeet Training</h3>
+            <p style="color:var(--lilac);margin-bottom:1.25rem;">Custom choreography tailored even for non-dancers so couples and families shine on the wedding stage.</p>
+            <a href="#book" class="btn-primary">Enquire Wedding Package</a>
+          </div>
+        </div>
+
+        <div class="slider-bar">
+          <div class="dots">
+            <button class="dot active" onclick="setSlide(0)" aria-label="Slide 1"></button>
+            <button class="dot" onclick="setSlide(1)" aria-label="Slide 2"></button>
+            <button class="dot" onclick="setSlide(2)" aria-label="Slide 3"></button>
+          </div>
+          <div class="nav-arrows">
+            <button class="arr-btn" onclick="moveSlide(-1)" aria-label="Prev">←</button>
+            <button class="arr-btn" onclick="moveSlide(1)" aria-label="Next">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEE PLANS -->
+  <section id="fees">
+    <div class="container">
+      <div class="sec-head text-reveal">
+        <span class="kicker">Fee Structure</span>
+        <h2>Simple &amp; Transparent Plans</h2>
+        <p>Try a free session first, then pick a plan that matches your routine.</p>
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan-box text-reveal">
+          <h3>Monthly Regular</h3>
+          <div class="amount">₹1,500 <small>/ month</small></div>
+          <ul class="plan-list">
+            <li>12 Guided Studio Sessions</li>
+            <li>Kids, Bollywood, or Zumba Batch</li>
+            <li>Morning &amp; Evening Timings</li>
+            <li>1 Free Demo Class Included</li>
+          </ul>
+          <a href="#book" class="btn-white-accent" style="width:100%;">Start Monthly</a>
+        </div>
+
+        <div class="plan-box highlight text-reveal">
+          <span class="ribbon">Most Popular</span>
+          <h3>Quarterly Pro</h3>
+          <div class="amount">₹3,999 <small>/ 3 months</small></div>
+          <ul class="plan-list">
+            <li>36 Classes + Weekend Practice</li>
+            <li>Classical + Western Dual Access</li>
+            <li>1 Studio Choreography Video Shoot</li>
+            <li>Zero Admission Fee</li>
+          </ul>
+          <a href="#book" class="btn-primary" style="width:100%;">Claim Quarterly Plan</a>
+        </div>
+
+        <div class="plan-box text-reveal">
+          <h3>Wedding Sangeet</h3>
+          <div class="amount">₹7,500 <small>/ onwards</small></div>
+          <ul class="plan-list">
+            <li>5 to 8 Custom Song Routines</li>
+            <li>Free Track Mixing &amp; Editing</li>
+            <li>Studio + Home Rehearsal Options</li>
+            <li>Complete Family Coordination</li>
+          </ul>
+          <a href="#book" class="btn-white-accent" style="width:100%;">Book Sangeet</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP TRIAL BOOKING -->
+  <section id="book">
+    <div class="container">
+      <div class="book-wrap text-reveal">
+        <div>
+          <span class="kicker">Free Demo Registration</span>
+          <h2 style="font-size:2.4rem;color:var(--white);margin-bottom:0.65rem;">Book Your Free Trial Class</h2>
+          <p style="color:var(--lilac);margin-bottom:1.35rem;">Submit your details to confirm your trial slot directly on WhatsApp with Diya Institute of Dance, Indore.</p>
+          <div style="display:grid;gap:0.7rem;font-size:0.92rem;color:var(--lilac);">
+            <div><strong style="color:var(--gold-bright);">📍 Address:</strong> MIG Main Road, Nehru Nagar, Indore, MP</div>
+            <div><strong style="color:var(--gold-bright);">📞 Phone / WhatsApp:</strong> +91 98270 98273</div>
+            <div><strong style="color:var(--gold-bright);">⏰ Studio Timings:</strong> Mon – Sun • 7:30 AM – 10:30 PM</div>
+          </div>
+        </div>
+
+        <form class="form-col" onsubmit="bookOnWhatsApp(event)">
+          <input type="text" id="sName" placeholder="Student / Parent Name" required />
+          <input type="tel" id="sPhone" placeholder="Mobile / WhatsApp Number" required />
+          <select id="sBatch" required>
+            <option value="">Choose Dance Batch</option>
+            <option value="Kids Dance Batch">Kids Dance Batch (Ages 4–12)</option>
+            <option value="Classical Kathak">Classical Kathak &amp; Semi-Classical</option>
+            <option value="Bollywood & Hip-Hop">Bollywood, Hip-Hop &amp; Folk</option>
+            <option value="Ladies Zumba & Fitness">Ladies Zumba &amp; Fitness</option>
+            <option value="Wedding Sangeet Choreography">Wedding Sangeet Choreography</option>
+          </select>
+          <select id="sSlot">
+            <option value="Evening Batch (5:00 PM - 8:00 PM)">Evening Batch (5:00 PM – 8:00 PM)</option>
+            <option value="Morning Batch (7:30 AM - 10:30 AM)">Morning Batch (7:30 AM – 10:30 AM)</option>
+            <option value="Weekend Batch">Weekend Batch</option>
+          </select>
+          <button type="submit" class="btn-primary" style="width:100%;padding:0.95rem;">
+            Confirm Free Trial on WhatsApp →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919827098273?text=Namaste%20DID%20Dance%20Academy!%20Mujhe%20dance%20classes%20ki%20details%20chahiye." target="_blank" class="wa-float">
+    <span>💬 WhatsApp Inquiry</span>
+  </a>
+
+  <footer>
+    <p><strong style="color:var(--white);">DID — Diya Institute of Dance</strong> • MIG Main Road, Nehru Nagar, Indore</p>
+    <p style="margin-top:0.35rem;font-size:0.78rem;opacity:0.75;">© 2026 Diya Institute of Dance. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // 1. Dynamic Kinetic Word Switcher in Hero
+    const phrases = [
+      "Grace & Confidence.",
+      "Classical Kathak.",
+      "Bollywood Energy.",
+      "Wedding Sangeet."
+    ];
+    let wordIdx = 0;
+    const dynamicWordEl = document.getElementById("dynamicWord");
+
+    setInterval(() => {
+      dynamicWordEl.classList.remove("in");
+      dynamicWordEl.classList.add("out");
+      setTimeout(() => {
+        wordIdx = (wordIdx + 1) % phrases.length;
+        dynamicWordEl.textContent = phrases[wordIdx];
+        dynamicWordEl.classList.remove("out");
+        dynamicWordEl.classList.add("in");
+      }, 420);
+    }, 3000);
+
+    // 2. Scroll-Triggered Blur-to-Crisp Text & Section Reveal
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".text-reveal").forEach((el) => revealObs.observe(el));
+
+    // 3. Animated Stats Counter
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach((counter) => {
+      const target = +counter.getAttribute('data-target');
+      let count = 0;
+      const inc = Math.ceil(target / 40);
+      const timer = setInterval(() => {
+        count += inc;
+        if (count >= target) {
+          counter.textContent = target + '+';
+          clearInterval(timer);
+        } else {
+          counter.textContent = count + '+';
+        }
+      }, 30);
+    });
+
+    // 4. Smart Batch Recommender Logic
+    function updateRecommendation() {
+      const age = document.getElementById('ageGroup').value;
+      const goal = document.getElementById('danceGoal').value;
+      const titleEl = document.getElementById('recTitle');
+      const descEl = document.getElementById('recDesc');
+      const btnEl = document.getElementById('recWaBtn');
+
+      let title = 'Bollywood, Hip-Hop & Contemporary Pro Batch';
+      let desc = 'Tue, Thu, Sat • 6:30 PM – 8:00 PM • Includes monthly reel shoot & 1 free trial class.';
+
+      if (goal === 'wedding' || age === 'couple') {
+        title = 'Bespoke Wedding Sangeet Choreography';
+        desc = 'Flexible Studio & Home Slots • Couple dance, bridal solo & family mashups with audio editing.';
+      } else if (goal === 'classical') {
+        title = 'Classical Kathak & Semi-Classical Foundation';
+        desc = 'Mon, Wed, Fri • 5:00 PM – 6:30 PM • Tatkaar, mudras, expressions & annual certification.';
+      } else if (goal === 'fitness' || age === 'adults') {
+        title = 'Ladies Zumba, Garba & Bolly-Fit Batch';
+        desc = 'Morning 8:30 AM or Evening 6:00 PM • Fun cardio dance workout for energy & fitness.';
+      } else if (age === 'kids') {
+        title = 'Junior Stars Kids Dance Batch (Ages 4–12)';
+        desc = 'Mon to Fri • 4:30 PM – 5:30 PM • Builds rhythm, stage confidence & flexibility.';
+      }
+
+      titleEl.textContent = title;
+      descEl.textContent = desc;
+      btnEl.href = `https://wa.me/919827098273?text=${encodeURIComponent('Namaste DID Academy! I want to book a free trial for: ' + title)}`;
+    }
+
+    // 5. Showcase Slider
+    let idx = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function setSlide(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+
+    function moveSlide(step) { setSlide(idx + step); }
+    setInterval(() => moveSlide(1), 5000);
+
+    // 6. Direct WhatsApp Form
+    function bookOnWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('sName').value.trim();
+      const phone = document.getElementById('sPhone').value.trim();
+      const batch = document.getElementById('sBatch').value;
+      const slot = document.getElementById('sSlot').value;
+      const text = `Namaste DID Dance Academy! I want to book a *Free Trial Class*.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Mobile:* ${encodeURIComponent(phone)}%0A*Batch:* ${encodeURIComponent(batch)}%0A*Slot:* ${encodeURIComponent(slot)}`;
+      window.open(`https://wa.me/919827098273?text=${text}`, '_blank');
+    }
+  </script>
+</body>
+</html>
